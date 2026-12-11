@@ -1,0 +1,41 @@
+Q-Meter 2.0 | Python 3.12.6
+Creating the Q-Meter Python environment…
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\engine.py", line 15, in <module>
+    import cryptography
+ModuleNotFoundError: No module named 'cryptography'
+Installing requirements into the application environment…
+Ignoring numpy: markers 'python_version >= "3.14"' don't match your environment
+Ignoring pandas: markers 'python_version >= "3.14"' don't match your environment
+Collecting cryptography==50.0.0 (from -r C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\requirements.txt (line 1))
+  Using cached cryptography-50.0.0-cp311-abi3-win_amd64.whl.metadata (4.3 kB)
+Collecting numpy==2.3.5 (from -r C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\requirements.txt (line 2))
+  Using cached numpy-2.3.5-cp312-cp312-win_amd64.whl.metadata (60 kB)
+Collecting pandas==2.2.3 (from -r C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\requirements.txt (line 3))
+  Using cached pandas-2.2.3-cp312-cp312-win_amd64.whl.metadata (19 kB)
+Collecting cffi>=2.0.0 (from cryptography==50.0.0->-r C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\requirements.txt (line 1))
+  Using cached cffi-2.1.1-cp312-cp312-win_amd64.whl.metadata (2.6 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3->-r C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\requirements.txt (line 3))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3->-r C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\requirements.txt (line 3))
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3->-r C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\requirements.txt (line 3))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography==50.0.0->-r C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\requirements.txt (line 1))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Using cached cryptography-50.0.0-cp311-abi3-win_amd64.whl (3.8 MB)
+Using cached numpy-2.3.5-cp312-cp312-win_amd64.whl (12.8 MB)
+Using cached pandas-2.2.3-cp312-cp312-win_amd64.whl (11.5 MB)
+Using cached cffi-2.1.1-cp312-cp312-win_amd64.whl (185 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: pytz, tzdata, pycparser, numpy, python-dateutil, cffi, pandas, cryptography
+Successfully installed cffi-2.1.1 cryptography-50.0.0 numpy-2.3.5 pandas-2.2.3 pycparser-3.12 python-dateutil-4.0.0 pytz-2026.6 tzdata-2026.6
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: C:\Users\USER\Desktop\Research\Nobel level\paper 24\Q-Meter_Python_App\Q-Meter\.venv\Scripts\python.exe -m pip install --upgrade pip
+Python 3.12.6 | PQC self-test passed (9152 application bytes)
+Q-Meter running at http://127.0.0.1:8765

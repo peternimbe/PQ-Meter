@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1b">
+  <title>Q-Meter: Post-Quantum Migration for Constrained Meter–Gateway Links</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#overview"><span class="brandmark" aria-hidden="true"><i></i></span><span>Q-Meter<small>POST-QUANTUM LAB</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Workspace">
+      <a href="#overview" data-view="overview"><i aria-hidden="true">◫</i>Overview</a>
+      <a href="#exchange" data-view="exchange"><i aria-hidden="true">⇄</i>Live exchange</a>
+      <a href="#simulator" data-view="simulator"><i aria-hidden="true">∿</i>Link simulator</a>
+      <a href="#fleet" data-view="fleet"><i aria-hidden="true">▧</i>Fleet &amp; device</a>
+      <a href="#evidence" data-view="evidence"><i aria-hidden="true">✓</i>Evidence</a>
+    </nav>
+    <div class="rail-bottom">
+      <div class="rail-indicator"><i></i><div><strong id="rail-status">Connecting…</strong><small>Python research runtime</small></div></div>
+      <div class="credit"><span class="credit-mark">Q</span><span>QAnanse Lab</span></div>
+    </div>
+  </aside>
+  <main class="workspace" id="workspace">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Workspace</span><b> / </b><strong id="current-view">Overview</strong></div>
+      <button class="button quiet small" type="button" data-action="download"><span aria-hidden="true">⇩</span> Export evidence</button>
+    </header>
+    <div class="notice" id="error-notice" hidden role="alert"></div>
+
+    <section class="view" id="overview" aria-labelledby="overview-title">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> METER–GATEWAY RESEARCH LAB</span>
+          <h1 id="overview-title">Post-quantum<br><em>migration, visualized.</em></h1>
+          <p>Follow the exchange from a meter’s first hello to encrypted telemetry. Then see where the link starts to fail.</p>
+          <div class="hero-actions">
+            <button type="button" class="button primary" data-action="launch"><span aria-hidden="true">▶</span> Run live exchange</button>
+            <a class="button quiet" href="#simulator">Explore simulator <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <canvas id="hero-art" aria-label="Animated illustration of a meter and gateway exchanging a protected record" role="img"></canvas>
+        </div>
+        <div class="hero-label"><i></i> ML-KEM-768 <span>+</span> ML-DSA-65</div>
+      </section>
+      <div class="metrics" id="overview-metrics" aria-label="Reference measurements"></div>
+      <div class="overview-grid">
+        <section class="card chart-card">
+          <div class="card-head"><div><h2>Completion under constraint</h2><p>9.6 kb/s link · 96 B fragments · 8% per-attempt loss</p></div><span class="chip">SIMULATION</span></div>
+          <div id="overview-chart" class="chart-wrap"><canvas aria-label="Cumulative completion of classical and post-quantum exchanges" role="img"></canvas></div>
+          <div class="legend"><span><i class="classical"></i> Classical</span><span><i class="pqc"></i> Post-quantum</span><span><i class="rule"></i> 11 s deadline</span></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><div><h2>Migration stages</h2><p>Choose a gateway policy to test.</p></div></div>
+          <div class="phase-list">
+            <button type="button" class="phase" data-case="0"><span class="phase-icon">01</span><span><strong>Classical baseline</strong><small>X25519 + Ed25519</small></span><b>↗</b></button>
+            <button type="button" class="phase" data-case="3"><span class="phase-icon">02</span><span><strong>Dual mode</strong><small>Gateway accepts classical and PQC</small></span><b>↗</b></button>
+            <button type="button" class="phase" data-case="5"><span class="phase-icon">03</span><span><strong>Classical retirement</strong><small>Try an old meter against a PQC-only gateway</small></span><b>↗</b></button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="exchange" aria-labelledby="exchange-title" hidden>
+      <div class="page-head"><span class="eyebrow"><i></i> PROTOCOL EXPLORER</span><h1 id="exchange-title">Live meter–gateway exchange</h1><p>Advance the Python protocol one record at a time. The diagram follows each observed event.</p></div>
+      <div class="exchange-grid">
+        <section class="card theater">
+          <div class="card-head"><div><h2 id="step-title">Prepare an exchange</h2><p id="step-detail">Select a migration scenario to inspect the first flight.</p></div><span class="chip" id="step-counter">READY</span></div>
+          <div class="network-stage" id="network-stage">
+            <canvas id="exchange-art" aria-hidden="true"></canvas>
+            <div class="endpoint"><div class="node-icon meter-icon"><i></i></div><strong>Meter</strong><small>Initiator</small></div>
+            
+            <div class="endpoint"><div class="node-icon gateway-icon"><i></i></div><strong>Gateway</strong><small>Policy endpoint</small></div>
+          </div>
+          <div class="protocol-footer"><div class="steps" id="step-tabs" aria-label="Packet steps"></div><div class="play-controls"><button class="button quiet small" id="previous-step" type="button">← Back</button><button class="button quiet small" id="play-steps" type="button">▶ Play</button><button class="button primary small" id="next-step" type="button">Next →</button></div></div>
+        </section>
+        <section class="card controls">
+          <div class="card-head"><div><h2>Migration scenario</h2><p>Change the offered profile or gateway policy.</p></div></div>
+          <label for="case-select">Scenario</label><select id="case-select"></select>
+          <div id="case-details" class="case-details"></div>
+          <button type="button" id="run-exchange" class="button primary wide"><span aria-hidden="true">▶</span> Start live exchange</button>
+          <div id="exchange-result" class="result-box" aria-live="polite">No live run yet.</div>
+          <button type="button" id="run-migration-suite" class="button quiet wide">Run all six scenarios</button>
+        </section>
+      </div>
+      <section class="card detail-card"><div class="card-head"><div><h2>Record inspector</h2><p>Application bytes measured at serialization.</p></div></div><div class="table-scroll" id="record-table"></div></section>
+      <section class="card detail-card" id="migration-suite" hidden><div class="card-head"><div><h2>Migration suite results</h2><p>Observed results from six Python exchanges.</p></div></div><div class="table-scroll" id="migration-results" aria-live="polite"></div></section>
+    </section>
+
+    <section class="view" id="simulator" aria-labelledby="simulator-title" hidden>
+      <div class="page-head"><span class="eyebrow"><i></i> SEE WHAT BREAKS FIRST</span><h1 id="simulator-title">Constrained-link simulator</h1><p>Compare paired classical and PQC trials under the same link conditions.</p></div>
+      <div class="sim-grid">
+        <form id="simulate-form" class="card controls">
+          <div class="card-head"><div><h2>Link profile</h2><p>Stop-and-wait · independent per-attempt loss</p></div></div>
+          <label for="preset">Preset</label><select id="preset"><option value="constrained">Constrained reference</option><option value="clean">Clean reference</option><option value="mitigated">Larger fragments</option><option value="custom">Custom</option></select>
+          <div class="fields">
+            <label>Rate (kb/s)<input name="rate" type="number" min="4.8" max="256" step=".001" required></label>
+            <label>Payload (B)<input name="payload" type="number" min="48" max="512" required></label>
+            <label>Loss per attempt (%)<input name="loss" type="number" min="0" max="30" step=".1" required></label>
+            <label>Deadline (s)<input name="deadline" type="number" min=".5" max="30" step=".1" required></label>
+            <label>Attempt cap<input name="attempts" type="number" min="1" max="5" required></label>
+            <label>Wait (ms)<input name="wait" type="number" min="0" max="50" step=".1" required></label>
+            <label>Paired trials<input name="trials" type="number" min="250" max="5000" value="2500" required></label>
+            <label>Seed<input name="seed" type="number" min="0" max="4294967295" value="20271207" required></label>
+          </div>
+          <button class="button primary wide" type="submit" id="simulate-button">▶ Run simulation</button>
+        </form>
+        <section class="card chart-card sim-chart">
+          <div class="card-head"><div><h2>Completion by elapsed time</h2><p id="sim-description">Paired trials from the selected profile</p></div><span class="chip">SIMULATION</span></div>
+          <div id="sim-chart" class="chart-wrap"><canvas aria-label="Simulated cumulative exchange completion" role="img"></canvas></div>
+          <div class="legend"><span><i class="classical"></i> Classical</span><span><i class="pqc"></i> Post-quantum</span><span><i class="rule"></i> Deadline</span></div>
+          <div id="finding" class="finding" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="detail-grid">
+        <section class="card"><div class="card-head"><div><h2>Profile comparison</h2><p>All trial outcomes contribute to the on-time rate.</p></div></div><div class="table-scroll" id="sim-table"></div></section>
+        <section class="card"><div class="card-head"><div><h2>Mitigation trials</h2><p>One change at a time, with the same seed.</p></div></div><div class="table-scroll" id="mitigation-table"></div></section>
+      </div>
+      <section class="card detail-card"><div class="card-head"><div><h2>PQC feasibility map</h2><p>Show success by rate and loss. Select a cell to apply it to the simulator.</p></div><button type="button" class="button quiet small" id="run-sweep">Sweep link margins</button></div><div id="heatmap" class="table-scroll" aria-live="polite">Sweep the current link to compare nearby operating points.</div></section>
+    </section>
+
+    <section class="view" id="fleet" aria-labelledby="fleet-title" hidden>
+      <div class="page-head"><span class="eyebrow"><i></i> DEPLOYMENT MODEL</span><h1 id="fleet-title">Fleet &amp; device planning</h1><p>Explore service during rollout and compare the modeled memory envelopes.</p></div>
+      <div class="detail-grid">
+        <section class="card chart-card"><div class="card-head"><div><h2>Fleet policy compatibility</h2><p>120 simulated meters over 21 days</p></div><span class="chip">MODEL</span></div><div class="chart-wrap" id="fleet-chart"><canvas aria-label="Daily compatibility of three rollout strategies" role="img"></canvas></div><div class="legend"><span><i class="classical"></i> Meter first</span><span><i class="pqc"></i> Coordinated</span><span><i class="mint"></i> Staged</span></div></section>
+        <section class="card"><div class="card-head"><div><h2>Expected service</h2><p>Based on the latest link simulation.</p></div></div><div id="fleet-table" class="table-scroll"></div></section>
+      </div>
+      <section class="card detail-card"><div class="card-head"><div><h2>Device budget envelope</h2><p>Remaining scratch and flash after application and protocol reservations.</p></div><span class="chip">MODEL</span></div><div id="budget-table" class="table-scroll"></div></section>
+    </section>
+
+    <section class="view" id="evidence" aria-labelledby="evidence-title" hidden>
+      <div class="page-head"><span class="eyebrow"><i></i> VALIDATION &amp; HANDOFF</span><h1 id="evidence-title">Evidence console</h1><p>Run protocol, nonce and signed-update checks with local test credentials.</p></div>
+      <div class="detail-grid">
+        <section class="card"><div class="card-head"><div><h2>Local validation suite</h2><p>25 controlled checks + ACVP-adapter self-test</p></div><button type="button" class="button primary small" id="run-evidence">▶ Run checks</button></div><div id="evidence-results" aria-live="polite">Run the suite to see the observed outcomes.</div></section>
+        <section class="card"><div class="card-head"><div><h2>Evidence boundaries</h2><p>Host observations and modeled outcomes</p></div></div><dl class="note-list"><dt>Live host</dt><dd>Authentication, key confirmation, signed manifests and exact serialized record sizes.</dd><dt>Simulation</dt><dd>Latency, loss, fleet rollout and memory budgets are computed under model assumptions.</dd><dt>Pending hardware validation</dt><dd>MCU builds, on-air timing, instrumented energy and official NIST ACVP vectors require separate evidence.</dd></dl></section>
+      </div>
+    </section>
+    <footer>Q-Meter <span>·</span> Post-Quantum Migration for Constrained Meter–Gateway Links</footer>
+  </main>
+</div>
+</body>
+</html>
